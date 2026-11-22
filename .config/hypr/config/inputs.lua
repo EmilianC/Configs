@@ -85,7 +85,7 @@ hl.bind(v.mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true }) -
 hl.bind(v.mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true }) -- right click
 
 hl.bind(v.mainMod .. " + F",
-    hl.dsp.exec_cmd("killall " .. v.taskbar_manager .. " || " .. v.taskbar_manager),
+    hl.dsp.exec_cmd("pkill -SIGUSR1 " .. v.taskbar_manager),
     { description = "Toggle task bar On/Off" }
 )
 
