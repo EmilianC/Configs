@@ -62,6 +62,15 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { description 
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"),       { description = "Next track" })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"),   { description = "Previous track" })
 
+-- ### Monitors ###
+hl.bind(v.mainMod .. " + T", function()
+    if hl.get_monitor(v.monitor_tv) ~= nil then
+        hl.monitor({ output = v.monitor_tv, disabled = true })
+    else
+        hl.monitor({ output = v.monitor_tv, disabled = false })
+    end
+end)
+
 -- ### Workspaces ###
 hl.bind(v.mainMod .. " + 1", hl.dsp.focus({ workspace = v.wks_main }))
 hl.bind(v.mainMod .. " + 2", hl.dsp.focus({ workspace = v.wks_secondary }))
