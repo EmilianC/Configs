@@ -22,7 +22,8 @@ if v.MIRROR_TO_TV then
         output = v.monitor_tv,
         mode = "3840x2160@60",
         position = "3640x400",
-        scale = 2.5,
+        scale = 3,
+        disabled = false,
         mirror = v.monitor_main,
     })
 else
@@ -30,7 +31,8 @@ else
         output = v.monitor_tv,
         mode = "3840x2160@60",
         position = "3640x400",
-        scale = 2.5,
+        scale = 3,
+        disabled = true
     })
 end
 
