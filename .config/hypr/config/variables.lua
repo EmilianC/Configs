@@ -8,6 +8,18 @@ hl.env("XDG_MENU_PREFIX", "plasma-") -- Map to the correct applications.menu con
 -- ### Load generated colors ###
 local colors = require("config.generated_colors")
 
+-- ### Plugins ###
+function is_plugin_loaded(name)
+    for _, v in pairs(hl.get_loaded_plugins()) do
+        if v.name == name then return true end
+    end
+    return false
+end
+
+local required_plugins = {
+    hyperbars = is_plugin_loaded("hyprbars")
+}
+
 -- ### General shared variables ###
 local vars = {
     -- Applications & Utilities
@@ -23,7 +35,7 @@ local vars = {
     -- Behaviour Controls
     SMART_GAPS           = true,
     WINDOW_TRANSPARENCY  = false,
-    WINDOW_TITLE_BARS    = true,
+    WINDOW_TITLE_BARS    = true and required_plugins.hyperbars,
     WINDOW_BORDERS       = true,
     MIRROR_TO_TV         = false,
 

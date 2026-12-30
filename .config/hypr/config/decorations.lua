@@ -29,35 +29,37 @@ hl.config({
         shadow = { -- https://wiki.hypr.land/configuring/core/config-options/#shadow
             enabled = false,
         }
-    },
-
-    plugin = {
-        hyprbars = { -- https://github.com/hyprwm/hyprland-plugins/tree/main/hyprbars
-            enabled = v.WINDOW_TITLE_BARS,
-            bar_color = v.color_secondary,
-            bar_height = 20,
-            bar_padding = 11,
-            bar_blur = true,
-
-            bar_title_enabled = true,
-            bar_text_size = 12,
-            bar_text_font = "sans",
-            bar_text_align = "left",
-            bar_buttons_alignment = "right",
-            col = {
-                text = v.color_bg_primary,
-            },
-
-            bar_part_of_window = true,
-            bar_precedence_over_border = true,
-
-            icon_on_hover = false,
-            inactive_button_color = "rgb(f74040)",
-        }
     }
 })
 
 if v.WINDOW_TITLE_BARS then
+    hl.config({
+        plugin = {
+            hyprbars = { -- https://github.com/hyprwm/hyprland-plugins/tree/main/hyprbars
+                enabled = v.WINDOW_TITLE_BARS,
+                bar_color = v.color_secondary,
+                bar_height = 20,
+                bar_padding = 11,
+                bar_blur = true,
+
+                bar_title_enabled = true,
+                bar_text_size = 12,
+                bar_text_font = "sans",
+                bar_text_align = "left",
+                bar_buttons_alignment = "right",
+                col = {
+                    text = v.color_bg_primary,
+                },
+
+                bar_part_of_window = true,
+                bar_precedence_over_border = true,
+
+                icon_on_hover = false,
+                inactive_button_color = "rgb(f74040)",
+            }
+        }
+    })
+
     hl.plugin.hyprbars.add_button({
         bg_color = "rgb(f74040)",
         fg_color = "rgb(000000)",

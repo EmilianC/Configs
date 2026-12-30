@@ -28,12 +28,19 @@ hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk|xdg-desktop-portal-
 hl.window_rule({ match = { class = "^(polkit-gnome-authentication-agent-1|hyprpolkitagent|org.org.kde.polkit-kde-authentication-agent-1)(.*)$" }, tag = "+popup" })
 
 -- Global window settings
-hl.window_rule({
-    name = "global-defaults",
-    match = { title = "^.*?" },
+if v.WINDOW_TITLE_BARS then
+    hl.window_rule({
+        name = "global-defaults",
+        match = { title = "^.*?" },
 
-    ["hyprbars:no_bar"] = true,
-})
+        ["hyprbars:no_bar"] = true,
+    })
+else
+    hl.window_rule({
+        name = "global-defaults",
+        match = { title = "^.*?" },
+    })
+end
 
 -- Apply game settings
 hl.window_rule({
@@ -66,14 +73,24 @@ hl.window_rule({
 })
 
 -- Apply pop-up settings
-hl.window_rule({
-    name = "popup-tweaks",
-    match = { tag = "popup" },
+if v.WINDOW_TITLE_BARS then
+    hl.window_rule({
+        name = "popup-tweaks",
+        match = { tag = "popup" },
 
-    opacity = "1 override",
-    float = true,
-    ["hyprbars:no_bar"] = false,
-})
+        opacity = "1 override",
+        float = true,
+        ["hyprbars:no_bar"] = false,
+    })
+else
+    hl.window_rule({
+        name = "popup-tweaks",
+        match = { tag = "popup" },
+
+        opacity = "1 override",
+        float = true,
+    })
+end
 
 -- ### Misc Tweaks ###
 hl.window_rule({ match = { tag = "osrs"                  }, opacity = "1 override", border_size = 0 })
