@@ -40,7 +40,7 @@ hl.config({
         background_color = v.color_bg_primary,
         swallow_regex = "^(nautilus|nemo|thunar|btrfs-assistant.)$",
         focus_on_activate = true,
-        vrr = 3,
+        vrr = 1,
     },
 
     render = { -- https://wiki.hypr.land/configuring/core/config-options/#render
