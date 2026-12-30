@@ -99,10 +99,3 @@ hl.window_rule({ match = { tag = "code",    focus = true }, opacity = "1 overrid
 
 -- Sizing for Save-File Dialog
 hl.window_rule({ match = { class = "firefox", title = "^.*(S|s)ave .* - .*" }, size = { 800, 600 } })
-
--- Disable duplicate titlebar for the calculator
-hl.window_rule({
-    match = { title = "^Calculator$" },
-
-    ["hyprbars:no_bar"] = true,
-})
