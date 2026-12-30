@@ -2,6 +2,7 @@
 hl.env("HYPRCURSOR_SIZE", "24", true)
 hl.env("XCURSOR_SIZE", "24", true)
 hl.env("QT_CURSOR_SIZE", "24", true)
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto") -- Electron based apps use X11 as default, auto should detect wayland
 hl.env("XDG_MENU_PREFIX", "plasma-") -- Map to the correct applications.menu config for file associations dialogs
 
