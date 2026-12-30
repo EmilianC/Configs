@@ -1,0 +1,19 @@
+{
+	// https://man.archlinux.org/man/extra/waybar/waybar-hyprland-workspaces.5.en
+	"hyprland/workspaces": {
+		"format": "{icon}",
+		"format-icons": {
+			"active": "",
+			"default": ""
+		},
+		"on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm+1' })\"",
+		"on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'm-1' })\"",
+
+		"active-only": false,
+		"all-outputs": false,
+		"cursor": true,
+		"move-to-monitor": false,
+		"persistent-only": false,
+		"sort-by-number": true
+	}
+}

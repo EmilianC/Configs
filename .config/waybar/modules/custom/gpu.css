@@ -1,0 +1,5 @@
+#custom-gpu_usage,
+#custom-gpu_memory,
+#temperature.gpu {
+	background-color: @m_bg_3;
+}

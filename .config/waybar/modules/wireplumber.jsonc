@@ -1,0 +1,18 @@
+{
+	"wireplumber": {
+		"min-length": 8,
+		"max-length": 8,
+		"on-click": "pavucontrol --tab=3",
+		"on-click-right": "killall pavucontrol",
+		"format": "{icon} {volume}%",
+		"format-muted": "󰝟 ",
+		"format-source": "󰍬",
+		"format-source-muted": "󰍭",
+		"format-icons": {
+			"headphone": " ",
+			"hands-free": " ",
+			"headset": " ",
+			"default": ["󰕿", "󰖀", "󰕾"]
+		}
+	}
+}

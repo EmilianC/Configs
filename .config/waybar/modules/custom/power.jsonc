@@ -1,0 +1,7 @@
+{
+	"custom/power": {
+		"format": "⏻",
+		"tooltip": true,
+		"on-click": "~/.config/hypr/scripts/power_menu.sh"
+	}
+}

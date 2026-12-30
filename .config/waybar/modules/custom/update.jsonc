@@ -1,0 +1,10 @@
+{
+	"custom/update": {
+		"format": " {}",
+		"return-type": "json",
+		"exec": "~/.config/waybar/scripts/count_updates.sh",
+		"on-click": "alacritty -e \"arch-update\"",
+		"restart-interval": 90,
+		"escape": true
+	}
+}

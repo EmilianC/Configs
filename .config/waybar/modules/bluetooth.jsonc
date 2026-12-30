@@ -1,0 +1,10 @@
+{
+	"bluetooth": {
+		"format": " {status}",
+		"format-disabled": " disabled",
+		"format-off": " off",
+		"interval": 30,
+		"on-click": "blueman-manager",
+		"format-no-controller": " -"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"gamemode": {
+		"format": "{glyph}",
+		"format-alt": "{glyph} {count}",
+		"glyph": "",
+		"hide-not-running": true,
+		"use-icon": false,
+		"icon-spacing": 0,
+		"icon-size": 0,
+		"tooltip": true,
+		"tooltip-format": "Games running: {count}"
+	}
+}

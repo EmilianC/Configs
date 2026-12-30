@@ -1,0 +1,18 @@
+{
+	// https://man.archlinux.org/man/extra/waybar/waybar-hyprland-window.5.en
+	"hyprland/window": {
+		"format": "{}",
+		"max-length": 100,
+		"separate-outputs": false,
+		"swap-icon-label": false,
+		"rewrite": {
+			"": "Desktop",
+			"kitty": "Terminal",
+			"zsh": "Terminal",
+			"~": "Terminal",
+			"(.*) — Mozilla Firefox(.*)": "$1",
+			"(.*) - Youtube(.*)": "$1",
+			"(.*) - Discord": "Discord"
+		}
+	}
+}

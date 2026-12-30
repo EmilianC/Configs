@@ -6,3 +6,18 @@
   --color-bg-secondary: #{{ colors.background.default.hex_stripped | lighten: 10.0}};
   --color-bg-tertiary:  #{{ colors.background.default.hex_stripped | lighten: 25.0}};
 }
+
+/* Constants [WIP] */
+@define-color m_accent      @cyanBright;
+@define-color m_fg          @fg_default;
+@define-color m_bg_0        @shadow;
+@define-color m_bg_1        @black;
+@define-color m_bg_2        @blackBright;
+@define-color m_bg_3        @border_muted;
+@define-color m_border      @white;
+@define-color m_shadow      shade(@shadow, 0.75);
+@define-color m_warning     @yellowBright;
+@define-color m_critical    @redBright;
+@define-color m_charging    @greenBright;
+@define-color m_bg_alt      @blackBright;
+@define-color m_fg_alt      @fg_muted;

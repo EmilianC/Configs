@@ -1,352 +1,230 @@
+/* Using the original theme for now. Will update to use a dynamically generated template later. */
+@import "themes/github-dark.css";
+/* TODO: @import "generated_colors.css"; */
+
 * {
-	font-family: "Fira Sans Semibold", "Font Awesome 6 Free", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
-	font-size: 12px;  /* Slightly smaller font size */
-	font-weight: 900;
-	margin: 0;
-	padding: 0;
-	transition-property: background-color;
-	transition-duration: 0.5s;
+	font-family: "GoogleSansCode Nerd Font";
+	font-size: 13px;
+	font-weight: 500;
+	color: @m_fg;
 }
 
-/* Reset all styles */
-* {
-	border: none;
-	border-radius: 3px;
-	min-height: 0;
-	margin: 0.1em 0.3em 0em 0.3em;
-}
-
-/* The whole bar */
 #waybar {
 	background-color: transparent;
-	color: #ffffff;
-	transition-property: background-color;
-	transition-duration: 0.5s;
-	border-radius: 0px;
-	margin: 0px 0px;
+}
+#waybar > box {
+	margin: 3px;
+	background-color: transparent;
 }
 
-window#waybar.hidden {
-	opacity: 0.0;
+.module {
+	margin-bottom: -1px; /* Vertically align modules */
 }
 
-#workspaces button {
-	padding: 3px 5px;  /* Adjusted padding to reduce height */
-	margin: 3px 5px;    /* Reduced margin slightly */
-	border-radius: 6px;
-	color: @foreground;
-	background-color: #111827;
-	transition: all 0.3s ease-in-out;
-	font-size: 12px;  /* Slightly smaller font size */
+.modules-center {
+	padding-left: 14px; /* Center center modules */
 }
 
-#workspaces button.active {
-	color: @foreground;
-	background: #025939;
+button {
+	border: none;
+	border-radius: 16px;
+	padding: 0 10px;
+	min-width: 16px;
+	min-height: 24px;
+}
+button:hover {
+	background-color: @m_bg_alt;
+	background-image: none;
+	color: @m_fg_alt;
 }
 
-#workspaces button:hover {
-	background: #333333;
+tooltip {
+	border: 2px solid @m_border;
+	border-radius: 0;
+	background-color: @m_bg_0;
+}
+tooltip box {
+	margin: -4px;
+	padding: 0 6px;
 }
 
-#workspaces button.urgent {
-	background-color: #eb4d4b;
+menu {
+	border: 2px solid @m_border;
+	border-radius: 0;
+	background-color: @m_bg_0;
+}
+menu menuitem {
+	margin: 0 2px;
+}
+menu menuitem:hover {
+	background-color: @m_bg_alt;
+}
+menu separator {
+	margin: 0 2px;
+	background-color: @m_bg_alt;
+}
+
+/* Left modules */
+
+#custom-user {
+	padding: 0 16px;
 }
 
 #workspaces {
-	background-color: #111827;
-	border-radius: 8px;
-	padding: 3px 6px;  /* Adjusted padding to reduce height */
+	padding: 0 1px;
+	background-color: @m_bg_1;
+}
+#workspaces button.active label,
+#workspaces button.focused label {
+	font-size: 18.75px;
+	color: @m_accent;
 }
 
 #window {
-	background-color: #111827;
-	font-size: 15px;   /* Slightly smaller font size */
-	font-weight: 800;
-	color: @foreground;
-	border-radius: 8px;
-	padding: 3px 6px;  /* Reduced padding */
-	margin: 2px;
-	opacity: 1;
+	margin: -1px 0; /* https://github.com/Alexays/Waybar/issues/2026 */
+	padding-left: 12px;
 }
 
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#mode,
-#idle_inhibitor,
-#mpd,
-#bluetooth,
-#custom-hyprPicker,
-#custom-power-menu,
-#custom-spotify,
-#custom-weather,
-#custom-weather.severe,
-#custom-weather.sunnyDay,
-#custom-weather.clearNight,
-#custom-weather.cloudyFoggyDay,
-#custom-weather.cloudyFoggyNight,
-#custom-weather.rainyDay,
-#custom-weather.rainyNight,
-#custom-weather.showyIcyDay,
-#custom-weather.snowyIcyNight,
-#custom-weather.default {
-	background-color: #111827;
-	border-radius: 8px;
-	padding: 6px;  /* Adjusted padding */
-}
+/* Center modules */
 
-#custom-screenshot_t {
-	background-color: #111827;
-	border-radius: 14px;
-	padding: 6px;
-}
-
-#custom-spotify {
-	background-color: #111827;
-	border-radius: 14px;
-	padding: 3px 12px;
-}
-
-#taskbar {
-	background-color: #111827;
-	border-radius: 14px;
-}
-
-#tray {
-	background-color: #111827;
-	border-radius: 14px;
-	padding: 6px;  /* Adjusted padding */
-}
-
-#cpu {
-	color: #fb958b;
-	background-color: #111827;
-	padding: 6px;
-}
-
-#memory {
-	color: #ebcb8b;
-	background-color: #111827;
-	padding: 6px;
-}
-
-#custom-power {
-	background-color: #111827;
-	border-radius: 14px;
-	padding: 6px;
-}
-
-#custom-storage {
-	background-color: #111827;
-	border-radius: 14px;
-	padding: 6px;
-}
-
-#custom-updates {
-	background-color: #111827;
-	border-radius: 14px;
-	padding: 6px;
-}
-
-#custom-launcher {
-	background-color: #1b242b;
-	color: #6a92d7;
-	border-radius: 7.5px;
-	padding: 3px 6px;  /* Adjusted padding */
-}
-
-#custom-weather.severe {
-	color: #eb937d;
-}
-
-#custom-weather.sunnyDay {
-	color: #c2ca76;
-}
-
-#custom-weather.clearNight {
-	color: #cad3f5;
-}
-
-#custom-weather.cloudyFoggyDay,
-#custom-weather.cloudyFoggyNight {
-	color: #c2ddda;
-}
-
-#custom-weather.rainyDay,
-#custom-weather.rainyNight {
-	color: #5aaca5;
-}
-
-#custom-weather.showyIcyDay,
-#custom-weather.snowyIcyNight {
-	color: #d6e7e5;
-}
-
-#custom-weather.default {
-	color: #dbd9d8;
-}
-
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left > widget:first-child > #workspaces {
-	margin-left: 0;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-	margin-right: 0;
-}
-
-#pulseaudio {
-	color: #7d9bba;
-}
-
-#backlight {
-	color: #8fbcbb;
-}
-
-#clock {
-	color: #c8d2e0;
-}
-
-#battery {
-	color: #c0caf5;
-}
-
-#battery.charging,
-#battery.full,
-#battery.plugged {
-	color: #26a65b;
-}
-
-@keyframes blink {
-	to {
-		background-color: rgba(30, 34, 42, 0.5);
-		color: #abb2bf;
-	}
-}
-
-#battery.critical:not(.charging) {
-	color: #f53c3c;
-	animation-name: blink;
-	animation-duration: 0.5s;
-	animation-timing-function: linear;
-	animation-iteration-count: infinite;
-	animation-direction: alternate;
-}
-
-label:focus {
-	background-color: #000000;
-}
-
-#disk {
-	background-color: #964b00;
-}
-
-#bluetooth {
-	color: #707d9d;
-}
-
-#bluetooth.disconnected {
-	color: #f53c3c;
-}
-
-#network {
-	color: #b48ead;
-}
-
-#network.disconnected {
-	color: #f53c3c;
-}
-
-#custom-media {
-	background-color: #66cc99;
-	color: #2a5c45;
-	min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-	background-color: #66cc99;
-}
-
-#custom-media.custom-vlc {
-	background-color: #ffa000;
-}
-
-#temperature {
-	background-color: #f0932b;
-}
+@import "modules/custom/cpu.css";
+@import "modules/custom/gpu.css";
 
 #temperature.critical {
-	background-color: #eb4d4b;
+	color: @m_critical;
 }
 
-#tray > .passive {
-	-gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-	-gtk-icon-effect: highlight;
-	background-color: #eb4d4b;
+#custom-distro {
+	font-size: 18.75px;
+	padding: 0 10px 0 5px;
+	background-color: @m_accent;
+	color: @m_bg_0;
 }
 
 #idle_inhibitor {
-	background-color: #2d3436;
+	background-color: @m_bg_3;
+}
+#idle_inhibitor:hover,
+#idle_inhibitor.deactivated {
+	color: @m_fg_alt;
+}
+#clock.time {
+	padding-right: 6px;
+	background-color: @m_bg_3;
 }
 
-#idle_inhibitor.activated {
-	background-color: #ecf0f1;
-	color: #2d3436;
+#clock.date {
+	padding-left: 6px;
+	background-color: @m_bg_3;
+}
+#clock.date:hover {
+	color: @m_fg_alt;
 }
 
-#language {
-	background: #00b093;
-	color: #740864;
-	padding: 0 0px;
-	margin: 0 5px;
-	min-width: 16px;
+#network {
+	padding: 0 6px 0 4px;
+	background-color: @m_bg_1;
+}
+#network:hover {
+	color: @m_fg_alt;
+}
+#bluetooth {
+	padding: 0 4px;
+	background-color: @m_bg_2;
+}
+#bluetooth:hover {
+	color: @m_fg_alt;
+}
+#custom-update {
+	padding: 0 6px 0 1px;
+	background-color: @m_bg_2;
+}
+#custom-update:hover {
+	color: @m_fg_alt;
 }
 
-#keyboard-state {
-	background: #97e1ad;
-	color: #000000;
-	padding: 0 0px;
-	margin: 0 5px;
-	min-width: 16px;
+/* Right modules */
+
+#mpris {
+	padding: 0 12px;
+}
+#mpris:hover,
+#mpris.paused {
+	color: @m_fg_alt;
 }
 
-#keyboard-state > label {
-	padding: 0 0px;
+#taskbar {
+	background-color: @m_bg_1;
 }
 
-#keyboard-state > label.locked {
-	background: rgba(0, 0, 0, 0.2);
+#pulseaudio,
+#wireplumber {
+	background-color: @m_bg_2;
+}
+#pulseaudio:hover,
+#pulseaudio.output.muted,
+#pulseaudio.input.source-muted,
+#wireplumber:hover,
+#wireplumber.muted {
+	color: @m_fg_alt;
 }
 
-#pulseaudio-slider slider {
-	min-height: 0px;
-	min-width: 0px;
-	opacity: 0;
-	background-image: none;
-	border: none;
-	box-shadow: none;
+#backlight {
+	background-color: @m_bg_2;
 }
-#pulseaudio-slider trough {
-	min-height: 80px;
-	min-width: 10px;
-	border-radius: 5px;
-	background-color: black;
+
+#battery {
+	background-color: @m_bg_3;
 }
-#pulseaudio-slider highlight {
-	min-width: 10px;
-	border-radius: 5px;
-	background-color: green;
+#battery.warning {
+	color: @m_warning;
+}
+#battery.critical {
+	color: @m_critical;
+}
+#battery.charging {
+	color: @m_charging;
+}
+
+#custom-power {
+	font-size: 16px;
+	border-radius: 16px;
+	padding: 0 19px 0 16px;
+	color: @m_accent;
+}
+#custom-power:hover {
+	background-color: @m_bg_alt;
+}
+
+/* Dividers */
+
+#custom-left,
+#custom-right,
+#custom-left_inverse,
+#custom-right_inverse {
+	font-size: 19.5px;
+}
+
+#custom-left.accent,
+#custom-right.accent {
+	color: @m_accent;
+}
+#custom-left.bg_1,
+#custom-right.bg_1 {
+	color: @m_bg_1;
+}
+#custom-left.bg_2,
+#custom-right.bg_2 {
+	background-color: @m_bg_1;
+	color: @m_bg_2;
+}
+#custom-left.bg_3,
+#custom-right.bg_3 {
+	background-color: @m_bg_2;
+	color: @m_bg_3;
+}
+
+#custom-left_inverse.bg_3,
+#custom-right_inverse.bg_3 {
+	color: @m_bg_3;
 }

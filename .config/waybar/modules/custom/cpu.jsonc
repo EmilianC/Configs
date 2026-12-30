@@ -1,0 +1,30 @@
+{
+	"group/cpu": {
+		"modules": [
+			"cpu",
+			"memory",
+			"temperature#cpu"
+		],
+		"orientation": "horizontal"
+	},
+
+	"cpu": {
+		"interval": 10,
+		"format": " CPU {usage}%",
+		"min-length": 1
+	},
+
+	"memory": {
+		"interval": 10,
+		"format": "  󰘚 {percentage}%",
+		"min-length": 1
+	},
+
+	"temperature#cpu": {
+		"hwmon-name": "k10temp",
+		"input-filename": "temp1_input",
+		"interval": 10,
+		"format": "  {temperatureC}°C",
+		"min-length": 1
+	},
+}

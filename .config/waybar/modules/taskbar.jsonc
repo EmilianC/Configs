@@ -1,0 +1,13 @@
+{
+	"wlr/taskbar": {
+		"ignore-list": [
+			"kitty",
+			"Bluetooth Devices"
+		],
+		"on-click": "activate",
+		"cursor": true,
+		"sort-by-app-id": true,
+		"active-first": false,
+		"all-outputs": false
+	}
+}

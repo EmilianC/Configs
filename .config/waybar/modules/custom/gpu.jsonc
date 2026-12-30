@@ -1,0 +1,37 @@
+{
+	"group/gpu": {
+		"modules": [
+			"custom/gpu_usage",
+			"custom/gpu_memory",
+			"temperature#gpu"
+		],
+		"orientation": "horizontal"
+	},
+
+	"custom/gpu_usage": {
+		"exec": "cat /sys/class/hwmon/hwmon2/device/gpu_busy_percent",
+		"format": "GPU {}%",
+		"return-type": "",
+		"interval": 10,
+		"tooltip": false,
+		"min-length": 1
+	},
+
+	"custom/gpu_memory": {
+		// Multiply by 100 as an easy way to remove the leading '.'
+		"exec": "echo \"100 * $(cat /sys/class/hwmon/hwmon2/device/mem_info_vram_used) / $(cat /sys/class/hwmon/hwmon2/device/mem_info_vram_total)\" | bc",
+		"format": "  󰘚 {}%",
+		"return-type": "",
+		"interval": 10,
+		"tooltip": false,
+		"min-length": 1
+	},
+
+	"temperature#gpu": {
+		"hwmon-name": "amdgpu",
+		"input-filename": "temp1_input",
+		"interval": 10,
+		"format": "  {temperatureC}°C ",
+		"min-length": 1
+	}
+}

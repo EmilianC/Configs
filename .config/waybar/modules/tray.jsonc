@@ -1,0 +1,8 @@
+{
+	"tray": {
+		"icon-size": 16,
+		"spacing": 12,
+		"cursor": true,
+		"show-passive-items": false
+	}
+}

@@ -1,0 +1,20 @@
+#cpu,
+#memory,
+#temperature.cpu {
+	background-color: @m_bg_3;
+}
+
+#cpu.warning {
+	color: @m_warning;
+}
+#cpu.critical {
+	color: @m_critical;
+}
+
+
+#memory.warning {
+	color: @m_warning;
+}
+#memory.critical {
+	color: @m_critical;
+}
