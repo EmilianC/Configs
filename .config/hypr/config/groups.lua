@@ -31,6 +31,7 @@ hl.config({
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
         enable_swallow = true,
+        middle_click_paste = false,
         font_family = "Fira Sans",
         splash_font_family = "Fira Sans",
         col = {
